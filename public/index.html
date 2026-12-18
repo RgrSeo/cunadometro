@@ -7,56 +7,57 @@
 <meta name="description" content="El juego para la cena de Navidad: todos votan desde el móvil y por fin se descubre quién es el más cuñao de la familia. Gratis y sin instalar nada.">
 <meta property="og:title" content="El Cuñadómetro 🍷">
 <meta property="og:description" content="Por fin vamos a descubrir quién es el más cuñao de la familia. Se te acabó el rollo, cuñao.">
-<meta name="theme-color" content="#b3122a">
+<meta name="theme-color" content="#f5efe4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--rojo:#b3122a;--rojo2:#8a0d20;--crema:#fff8ec;--tinta:#2a1410;--verde:#1f6b3a;--oro:#f2b632;--gris:#7a5a4e}
+:root{--fondo:#f5efe4;--papel:#fffcf6;--pino:#3f5f4b;--salvia:#6f8f74;--salvia2:#56735b;--baya:#a4565c;--oro:#cfae6b;--tinta:#3a2f2a;--gris:#8a7c72;--linea:#e6dccb}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;font:17px/1.45 'Nunito',system-ui,sans-serif;color:var(--crema);background:var(--rojo);
-  background-image:radial-gradient(rgba(255,255,255,.08) 2px,transparent 2.5px);background-size:28px 28px;overflow-x:clip}
+body{margin:0;font:17px/1.45 'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--fondo);
+  background-image:radial-gradient(rgba(111,143,116,.13) 2px,transparent 2.5px),radial-gradient(rgba(207,174,107,.12) 1.5px,transparent 2px);
+  background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;overflow-x:clip}
 #app{max-width:520px;margin:0 auto;padding:20px 16px 40px;min-height:100%;display:flex;flex-direction:column}
-h1{font:400 clamp(40px,11vw,58px)/1 'Lilita One',cursive;margin:8px 0;color:var(--crema);text-shadow:0 4px 0 var(--rojo2)}
-h2{font:400 clamp(26px,7vw,34px)/1.1 'Lilita One',cursive;margin:0 0 12px}
+h1{font:400 clamp(40px,11vw,58px)/1 'Lilita One',cursive;margin:8px 0;color:var(--pino)}
+h2{font:400 clamp(26px,7vw,34px)/1.1 'Lilita One',cursive;margin:0 0 12px;color:var(--pino)}
 .tag{font-weight:900;font-size:19px;margin:0 0 4px}
-.sub{opacity:.85;font-weight:600;margin:0}
-.card{background:var(--crema);color:var(--tinta);border-radius:22px;padding:18px;box-shadow:0 0 0 4px var(--oro),0 14px 30px rgba(0,0,0,.25);margin-top:18px}
+.sub{color:var(--gris);font-weight:700;margin:0}
+.card{background:var(--papel);color:var(--tinta);border-radius:22px;padding:18px;border:2px solid var(--linea);box-shadow:0 10px 26px rgba(63,95,75,.08);margin-top:18px}
 label{display:block;font-weight:900;margin:0 0 6px}
-input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid #e2cfb8;background:#fff;color:var(--tinta)}
+input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid var(--linea);background:#fff;color:var(--tinta)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 button{font:400 21px 'Lilita One',cursive;border:0;border-radius:16px;padding:14px 18px;min-height:52px;width:100%;cursor:pointer;margin-top:12px;
-  background:var(--verde);color:#fff;box-shadow:0 5px 0 #144a27;transition:transform .08s}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #144a27}
-button.sec{background:#fff;color:var(--tinta);box-shadow:0 5px 0 #d9c3a8}
+  background:var(--salvia);color:#fff;box-shadow:0 4px 0 var(--salvia2);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--salvia2)}
+button.sec{background:#fff;color:var(--tinta);box-shadow:0 4px 0 var(--linea);border:2px solid var(--linea)}
 button.peq{font-size:17px;min-height:44px;padding:10px 14px}
 button[disabled]{opacity:.5;cursor:default}
 .fila{display:flex;gap:10px}.fila>*{flex:1}
-.o{text-align:center;margin:14px 0 0;font-weight:800;opacity:.85}
-.codigo{font:400 64px/1 'Lilita One',cursive;letter-spacing:8px;text-align:center;color:var(--rojo);margin:4px 0}
+.o{text-align:center;margin:14px 0 0;font-weight:800;color:var(--gris)}
+.codigo{font:400 64px/1 'Lilita One',cursive;letter-spacing:8px;text-align:center;color:var(--baya);margin:4px 0}
 #qr{display:flex;justify-content:center;margin:10px 0}#qr img,#qr canvas{border:8px solid #fff;border-radius:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{background:#fbe3c4;border-radius:999px;padding:6px 12px;font-weight:800}
+.chip{background:#e9efe5;color:var(--pino);border-radius:999px;padding:6px 12px;font-weight:800}
 .chip.host::after{content:" 👑"}
-.prog{font-weight:900;opacity:.9;margin:6px 0}
-.preg{font:400 clamp(26px,7vw,34px)/1.15 'Lilita One',cursive;margin:6px 0 4px}
-.barra{height:12px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin:10px 0}
+.prog{font-weight:900;color:var(--salvia2);margin:6px 0}
+.preg{font:400 clamp(26px,7vw,34px)/1.15 'Lilita One',cursive;margin:6px 0 4px;color:var(--pino)}
+.barra{height:12px;border-radius:99px;background:var(--linea);overflow:hidden;margin:10px 0}
 .barra i{display:block;height:100%;background:var(--oro);width:100%;transition:width .25s linear}
 .votos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
-.votos button{margin:0;background:var(--crema);color:var(--tinta);box-shadow:0 5px 0 #d9c3a8;font-size:20px;overflow-wrap:anywhere}
+.votos button{margin:0;background:var(--papel);color:var(--tinta);border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea);font-size:20px;overflow-wrap:anywhere}
 .espera{font-weight:800}
-.ganador{font:400 clamp(40px,12vw,60px)/1 'Lilita One',cursive;color:var(--oro);text-shadow:0 4px 0 var(--rojo2);margin:10px 0;overflow-wrap:anywhere}
+.ganador{font:400 clamp(40px,12vw,60px)/1 'Lilita One',cursive;color:var(--baya);margin:10px 0;overflow-wrap:anywhere}
 .frase{font-weight:800;font-size:19px}
 .rank{list-style:none;padding:0;margin:8px 0 0}
-.rank li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ecd9c2;font-weight:800}
+.rank li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea);font-weight:800}
 .rank li:last-child{border:0}
 .premio{display:flex;gap:12px;align-items:center;margin-top:10px}
 .premio b{font-size:34px}
 #cert{width:100%;height:auto;border-radius:14px;margin-top:8px;display:block}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;max-width:90vw;z-index:9;text-align:center}
-.pie{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;opacity:.75}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pino);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;max-width:90vw;z-index:9;text-align:center}
+.pie{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;color:var(--gris)}
 .pie a{color:inherit}
-.redoble{font:400 28px/1.2 'Lilita One',cursive;text-align:center;margin:30px 0}
+.redoble{font:400 28px/1.2 'Lilita One',cursive;text-align:center;margin:30px 0;color:var(--pino)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .5s ease-out both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -159,7 +160,7 @@ function pintarLobby() {
         : `<p class="o" style="color:var(--gris)">Esperando a que ${esc(nombre(S.hostId))} empiece…</p>`}
     </div>${PIE}`;
   if (soyHost) {
-    try { new QRCode($("qr"), { text: enlace, width: 180, height: 180, colorDark: "#2a1410", colorLight: "#ffffff" }); } catch (e) {}
+    try { new QRCode($("qr"), { text: enlace, width: 180, height: 180, colorDark: "#3f5f4b", colorLight: "#ffffff" }); } catch (e) {}
     $("compartir").onclick = async () => {
       const texto = `🍷 ¡Vamos a descubrir quién es el más cuñao de la familia! Entra aquí: ${enlace}`;
       if (navigator.share) { try { await navigator.share({ text: texto }); return; } catch (e) { return; } }
@@ -267,29 +268,29 @@ function envolver(ctx, texto, x, y, ancho, alto) {
 async function dibujarCertificado(cv, nom, puntos, especialidad, plural) {
   try { await Promise.all([document.fonts.load("80px 'Lilita One'"), document.fonts.load("900 40px 'Nunito'")]); } catch (e) {}
   const x = cv.getContext("2d"), W = cv.width, H = cv.height;
-  x.fillStyle = "#b3122a"; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#fff8ec"; x.fillRect(50, 50, W - 100, H - 100);
-  x.strokeStyle = "#f2b632"; x.lineWidth = 14; x.strokeRect(80, 80, W - 160, H - 160);
-  x.strokeStyle = "#b3122a"; x.lineWidth = 3; x.strokeRect(104, 104, W - 208, H - 208);
-  x.textAlign = "center"; x.fillStyle = "#b3122a";
+  x.fillStyle = "#6f8f74"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fffcf6"; x.fillRect(50, 50, W - 100, H - 100);
+  x.strokeStyle = "#cfae6b"; x.lineWidth = 14; x.strokeRect(80, 80, W - 160, H - 160);
+  x.strokeStyle = "#a4565c"; x.lineWidth = 3; x.strokeRect(104, 104, W - 208, H - 208);
+  x.textAlign = "center"; x.fillStyle = "#a4565c";
   x.font = "120px 'Lilita One'"; x.fillText("🍷", W / 2, 260);
   x.font = "64px 'Lilita One'"; x.fillText("CERTIFICADO OFICIAL", W / 2, 360); x.fillText("DE CUÑAO", W / 2, 430);
-  x.fillStyle = "#2a1410"; x.font = "800 38px 'Nunito'"; x.fillText("Por la presente se certifica que", W / 2, 530);
-  x.fillStyle = "#1f6b3a"; let fs = 110; x.font = `${fs}px 'Lilita One'`;
+  x.fillStyle = "#3a2f2a"; x.font = "800 38px 'Nunito'"; x.fillText("Por la presente se certifica que", W / 2, 530);
+  x.fillStyle = "#3f5f4b"; let fs = 110; x.font = `${fs}px 'Lilita One'`;
   while (x.measureText(nom).width > W - 260 && fs > 50) { fs -= 6; x.font = `${fs}px 'Lilita One'`; }
   x.fillText(nom, W / 2, 660);
-  x.fillStyle = "#2a1410"; x.font = "800 38px 'Nunito'";
+  x.fillStyle = "#3a2f2a"; x.font = "800 38px 'Nunito'";
   x.fillText(plural ? "son los CUÑAOS OFICIALES" : "es el CUÑAO OFICIAL", W / 2, 750);
   x.fillText(`de la cena de Navidad ${new Date().getFullYear()}`, W / 2, 800);
-  x.font = "900 44px 'Nunito'"; x.fillStyle = "#b3122a"; x.fillText(`con ${puntos} cuñapuntos`, W / 2, 880);
+  x.font = "900 44px 'Nunito'"; x.fillStyle = "#a4565c"; x.fillText(`con ${puntos} cuñapuntos`, W / 2, 880);
   if (especialidad) {
-    x.fillStyle = "#2a1410"; x.font = "800 30px 'Nunito'"; x.fillText("Especialidad:", W / 2, 970);
+    x.fillStyle = "#3a2f2a"; x.font = "800 30px 'Nunito'"; x.fillText("Especialidad:", W / 2, 970);
     x.font = "italic 800 32px 'Nunito'"; envolver(x, especialidad.replace(/[¿?]/g, "").replace(/^Quién /, ""), W / 2, 1015, W - 300, 42);
   }
   // sello
-  x.beginPath(); x.arc(W - 220, H - 230, 85, 0, Math.PI * 2); x.fillStyle = "#f2b632"; x.fill();
-  x.fillStyle = "#8a0d20"; x.font = "26px 'Lilita One'"; x.fillText("100%", W - 220, H - 240); x.fillText("CUÑAO", W - 220, H - 208);
-  x.fillStyle = "#7a5a4e"; x.font = "800 26px 'Nunito'"; x.textAlign = "left"; x.fillText(location.host || "El Cuñadómetro", 150, H - 150);
+  x.beginPath(); x.arc(W - 220, H - 230, 85, 0, Math.PI * 2); x.fillStyle = "#cfae6b"; x.fill();
+  x.fillStyle = "#7e3d42"; x.font = "26px 'Lilita One'"; x.fillText("100%", W - 220, H - 240); x.fillText("CUÑAO", W - 220, H - 208);
+  x.fillStyle = "#8a7c72"; x.font = "800 26px 'Nunito'"; x.textAlign = "left"; x.fillText(location.host || "El Cuñadómetro", 150, H - 150);
 }
 async function compartirCert(cv, nom) {
   const blob = await new Promise(r => cv.toBlob(r, "image/png"));
