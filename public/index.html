@@ -199,6 +199,7 @@ function pintarRevelar() {
     <p class="sub">${esc(S.pregunta)}</p>
     <div class="ganador pop">${esc(titulo)}</div>
     <p class="frase">${esc(frase)}</p>
+    ${avisoDormidos(r.dormidos || [])}
     <div class="card">
       <label>Cuñapuntos hasta ahora</label>
       <ol class="rank">${top.map(t => `<li><span>${esc(t.n)}</span><span>${t.v}</span></li>`).join("")}</ol>
@@ -207,6 +208,23 @@ function pintarRevelar() {
     ${S.hostId === miId ? `<button id="sig">${S.qi + 1 >= S.total ? "¡Ver quién es el Cuñao Oficial! 🏆" : "Siguiente pregunta ⏭️"}</button>` : ""}`;
   if (S.hostId === miId) $("sig").onclick = () => enviar({ t: "siguiente" });
   arrancarReloj(9000);
+}
+
+const FRASES_DORMIDO = [
+  "¡Despierta, que te quedas sin turrón!",
+  "Estaba mirando el móvil, seguro.",
+  "Se ha quedao pensando más que en el amigo invisible.",
+  "Ni con el villancico a todo volumen.",
+];
+function avisoDormidos(ids) {
+  if (!ids.length) return "";
+  const yo = ids.includes(miId);
+  const otros = ids.filter(id => id !== miId).map(nombre);
+  let txt;
+  if (yo && !otros.length) txt = "A ti se te ha pasao el tiempo y no has votado.";
+  else if (yo) txt = `A ti y a ${juntar(otros)} se os ha pasao el tiempo.`;
+  else txt = otros.length === 1 ? `A ${otros[0]} se le ha pasao el tiempo y no ha votado.` : `A ${juntar(otros)} se les ha pasao el tiempo y no han votado.`;
+  return `<div class="card pop" style="border-color:var(--oro)"><strong>⏰ ${esc(txt)}</strong><br>${esc(azar(FRASES_DORMIDO))}</div>`;
 }
 
 function arrancarReloj(total) {

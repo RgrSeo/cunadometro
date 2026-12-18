@@ -105,7 +105,8 @@ export function revelar(s, now) {
   const winners = max > 0 ? Object.keys(counts).filter(k => counts[k] === max) : [];
   for (const [t, n] of Object.entries(counts)) s.scores[t] = (s.scores[t] || 0) + n;
   for (const p of s.players) s.times[p.id].push(s.voteTimes[p.id] ?? T_PREGUNTA);
-  s.results.push({ q: s.order[s.qi], winners, max, counts });
+  const dormidos = s.players.filter(p => !s.votes[p.id]).map(p => p.id);
+  s.results.push({ q: s.order[s.qi], winners, max, counts, dormidos });
   s.phase = "reveal";
   s.deadline = now + T_REVELAR;
   s.updatedAt = now;
@@ -142,7 +143,7 @@ export function vista(s) {
   if (s.phase === "reveal") {
     const r = s.results[s.results.length - 1];
     base.pregunta = PREGUNTAS[r.q];
-    base.resultado = { winners: r.winners, max: r.max, counts: r.counts };
+    base.resultado = { winners: r.winners, max: r.max, counts: r.counts, dormidos: r.dormidos || [] };
     base.scores = s.scores;
   }
   if (s.phase === "final") base.premios = premios(s);
