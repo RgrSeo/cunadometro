@@ -233,10 +233,15 @@ async function pintarFinal() {
     <div class="ganador pop">🏆 ${esc(titulo)}</div>
     <p class="frase">${P.cunaos.length ? `Con ${P.cunaos[0].puntos} cuñapuntos. ${plural ? "Se van a tener que repartir el táper." : "Enhorabuena… o no."}` : "Aquí no hay cuñaos. O eso dicen."}</p>
     ${P.cunaos.length ? `<div class="card"><label>📜 Certificado oficial</label><canvas id="cert" width="1080" height="1350" role="img" aria-label="Certificado Oficial de Cuñao"></canvas><button id="share">Compartir el certificado</button></div>` : ""}
-    <div class="card">
+    ${(P.rayo || P.tortuga) ? `<div class="card" id="velocidad">
+      <h2 style="margin-bottom:4px">⚡ ¿Y los dedos? 🐌</h2>
+      <p style="margin:0">¿Quieres ver quién es el cuñao más rápido… y el más lento pulsando las respuestas?</p>
+      <button id="verVel">¡Sí, quiero verlo!</button>
+      <div id="premiosVel" hidden>
       ${P.rayo ? `<div class="premio"><b>⚡</b><div><strong>Premio Rayo: ${esc(P.rayo.name)}</strong><br>Vota más rápido que cuando se pide el último trozo de turrón.</div></div>` : ""}
       ${P.tortuga ? `<div class="premio"><b>🐌</b><div><strong>Premio Tortuga: ${esc(P.tortuga.name)}</strong><br>Ha tardao más en votar que en pelar un langostino.</div></div>` : ""}
-    </div>
+      </div>
+    </div>` : ""}
     <div class="card">
       <label>Clasificación final</label>
       <ol class="rank">${P.ranking.map((r, i) => `<li><span>${i + 1}. ${esc(r.name)}</span><span>${r.puntos}</span></li>`).join("")}</ol>
@@ -244,6 +249,11 @@ async function pintarFinal() {
     ${S.hostId === miId ? `<button id="otra">Otra partida 🔁</button>` : `<p class="o">Si el anfitrión quiere, os echáis otra.</p>`}
     <button class="sec" id="invitar">Llévate el Cuñadómetro a otra cena 📲</button>
     ${PIE}`;
+  if ($("verVel")) $("verVel").onclick = () => {
+    $("verVel").hidden = true;
+    const pv = $("premiosVel"); pv.hidden = false;
+    pv.querySelectorAll(".premio").forEach((el, i) => { el.style.animationDelay = (i * 0.9) + "s"; el.classList.add("pop"); });
+  };
   if (S.hostId === miId) $("otra").onclick = () => { finalMostrado = null; enviar({ t: "otra" }); };
   $("invitar").onclick = async () => {
     const texto = `🍷 He jugado al Cuñadómetro en la cena y ha sido la risa. Descubre quién es el más cuñao de tu familia: ${location.origin}`;
